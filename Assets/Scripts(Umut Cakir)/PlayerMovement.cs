@@ -1,12 +1,19 @@
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
+
+//FlipDirection() ve Die() eklencek
+//public class PlayerController : MonoBehaviour //zeynepteki IPlayerActor interfacei implement edildi
 
 public class PlayerMovement : MonoBehaviour
 {
     public Rigidbody2D rb;
-    public bool isFacingRight = true;
+    public bool Facing = true;
+    [Header("Events")]
+    [SerializeField]
+    private UnityEvent OnDie;
     [SerializeField]
     [Header("Movement")]
     private float moveSpeed = 5f;
@@ -35,12 +42,17 @@ public class PlayerMovement : MonoBehaviour
 
     private MovableBox currentBox;
     private bool isUsing;
+    private bool isDead;
     private void Start()
     {
         trailRenderer = GetComponent<TrailRenderer>();
     }
     private void Update()
     {
+        if (isDead)
+        {
+            return;
+        }
         if (isDashing)
         {
             return;
@@ -56,7 +68,7 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        Vector2 dir = isFacingRight ? Vector2.right : Vector2.left;
+        Vector2 dir = Facing ? Vector2.right : Vector2.left;
         RaycastHit2D hit = Physics2D.Raycast(transform.position, dir, checkDistance, boxLayer);
 
         if (hit.collider != null && hit.collider.TryGetComponent<MovableBox>(out MovableBox box) && Mathf.Abs(horizontalMovement) > 0.01f)
@@ -76,11 +88,11 @@ public class PlayerMovement : MonoBehaviour
         {
             if (horizontalMovement > 0.01f)
             {
-                isFacingRight = true;
+                Facing = true;
             }
             else if (horizontalMovement < -0.01f)
             {
-                isFacingRight = false;
+                Facing = false;
             }
         }
       
@@ -106,21 +118,6 @@ public class PlayerMovement : MonoBehaviour
             StopCurrentBox();
         }
     }
-    private IEnumerator DashCoroutine()
-    {
-        canDash = false;
-        isDashing = true;
-        trailRenderer.emitting = true;
-        float dashdirection = isFacingRight ? 1f : -1f;
-        rb.linearVelocity=new Vector2(dashdirection * dashSpeed,rb.linearVelocity.y);//Dash movement
-        Debug.Log("Çalışıyor");
-        yield return new WaitForSeconds(dashDuration);
-        rb.linearVelocity=new Vector2(0f,rb.linearVelocity.y);//Reset horizontal velocity after dash
-        isDashing=false;
-        trailRenderer.emitting = false;
-        yield return new WaitForSeconds(dashCooldown);
-        canDash = true;
-    }
     public void Jump(InputAction.CallbackContext context)
     {
         if (context.performed && canJump)
@@ -134,6 +131,36 @@ public class PlayerMovement : MonoBehaviour
             isJumping = false;
             rb.AddForce(Vector2.down * (rb.linearVelocity.y * (1f - jumpCutMultiplier) * rb.mass), ForceMode2D.Impulse);
         }
+    }
+
+    public void Die()
+    {
+        if (isDead)
+        {
+            return;
+        }
+        isDead = true;
+        horizontalMovement = 0f;
+        isUsing = false;
+        StopCurrentBox();
+        rb.linearVelocity = Vector2.zero;
+        OnDie?.Invoke();
+    }
+
+    private IEnumerator DashCoroutine()
+    {
+        canDash = false;
+        isDashing = true;
+        trailRenderer.emitting = true;
+        float dashdirection = Facing ? 1f : -1f;
+        rb.linearVelocity=new Vector2(dashdirection * dashSpeed,rb.linearVelocity.y);//Dash movement
+        Debug.Log("Çalışıyor");
+        yield return new WaitForSeconds(dashDuration);
+        rb.linearVelocity=new Vector2(0f,rb.linearVelocity.y);//Reset horizontal velocity after dash
+        isDashing=false;
+        trailRenderer.emitting = false;
+        yield return new WaitForSeconds(dashCooldown);
+        canDash = true;
     }
     private void InteractIfPossible()
     {
@@ -166,5 +193,4 @@ public class PlayerMovement : MonoBehaviour
             }
         }
     }
-
 }
