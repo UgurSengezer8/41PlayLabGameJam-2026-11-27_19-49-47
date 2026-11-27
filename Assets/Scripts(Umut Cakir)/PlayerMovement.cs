@@ -46,6 +46,7 @@ public class PlayerMovement : MonoBehaviour
     private void Start()
     {
         trailRenderer = GetComponent<TrailRenderer>();
+        SyncFacingWithBool();
     }
     private void Update()
     {
@@ -59,7 +60,6 @@ public class PlayerMovement : MonoBehaviour
         }
         rb.linearVelocity = new Vector2(horizontalMovement * moveSpeed, rb.linearVelocity.y);
     }
-
     private void FixedUpdate()
     {
         if (!isUsing)
@@ -83,30 +83,39 @@ public class PlayerMovement : MonoBehaviour
     }
     public void Move(InputAction.CallbackContext context)
     {
+        if(isDead)
+        {
+            return;
+        }
         horizontalMovement=context.ReadValue<Vector2>().x;
+
         if (!isUsing)
         {
-            if (horizontalMovement > 0.01f)
+            if (horizontalMovement > 0.01f&&!Facing)
             {
-                Facing = true;
+                FlipDirection();
             }
-            else if (horizontalMovement < -0.01f)
+            else if (horizontalMovement < -0.01f&& Facing)
             {
-                Facing = false;
+                FlipDirection();
             }
         }
-      
+
+
     }
     public void Dash(InputAction.CallbackContext context)
     {
+        if (isDead)
+            return;
         if (context.performed && canDash)
         {
             StartCoroutine(DashCoroutine());
         }
     }
-
     public void Use(InputAction.CallbackContext context)
     {
+        if (isDead)
+            return;
         if (context.started)
         {
             isUsing = true;
@@ -120,6 +129,8 @@ public class PlayerMovement : MonoBehaviour
     }
     public void Jump(InputAction.CallbackContext context)
     {
+        if (isDead)
+            return;
         if (context.performed && canJump)
         {
             canJump = false;
@@ -132,7 +143,6 @@ public class PlayerMovement : MonoBehaviour
             rb.AddForce(Vector2.down * (rb.linearVelocity.y * (1f - jumpCutMultiplier) * rb.mass), ForceMode2D.Impulse);
         }
     }
-
     public void Die()
     {
         if (isDead)
@@ -146,7 +156,6 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = Vector2.zero;
         OnDie?.Invoke();
     }
-
     private IEnumerator DashCoroutine()
     {
         canDash = false;
@@ -162,6 +171,18 @@ public class PlayerMovement : MonoBehaviour
         yield return new WaitForSeconds(dashCooldown);
         canDash = true;
     }
+    public void FlipDirection()
+    {
+        Facing = !Facing;
+        SyncFacingWithBool();
+    }
+
+    private void SyncFacingWithBool()
+    {
+        Vector3 scale = transform.localScale;
+        scale.x = Facing ? Mathf.Abs(scale.x) : -Mathf.Abs(scale.x);
+        transform.localScale = scale;
+    }
     private void InteractIfPossible()
     {
         Collider2D hit = Physics2D.OverlapCircle(transform.position, checkDistance, interactableLayer);
@@ -172,7 +193,6 @@ public class PlayerMovement : MonoBehaviour
         }
 
     }
-
     private void StopCurrentBox()
     {
         if (currentBox != null)
