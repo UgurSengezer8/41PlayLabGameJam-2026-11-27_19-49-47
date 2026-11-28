@@ -1,0 +1,11 @@
+Denek: Timeline - Asit assetleri
+bolumX_havuzY_<genislik>px/
+  statik.png       havuzun durağan hali (şeffaf arka plan)
+  kareler/         16 animasyon karesi (kesmeye gerek yok, tek tek PNG)
+  spritesheet.png  aynı 16 kare yan yana
+  onizleme.gif     arka planla birlikte 4x önizleme
+  bilgi.json       fps (10), kare boyutu, oyundaki konum, asit yüzeyi y
+donmus_asit_bolum3/  donmuş asit platformu (2 kare)
+karakter_asit_olumu/ karakterin asitte batma animasyonu (12 kare)
+ses/asit.wav         asite düşme sesi
+Hepsi piksel art: Unity'de Filter Mode = Point, Compression = None.
