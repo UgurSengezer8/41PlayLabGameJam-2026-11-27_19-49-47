@@ -266,6 +266,7 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
         isDead = true;
+        animator.SetBool("isDead", isDead);
         horizontalMovement = 0f;
         isUsing = false;
         StopCurrentBox();

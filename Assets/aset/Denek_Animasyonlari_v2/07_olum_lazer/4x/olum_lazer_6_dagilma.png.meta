@@ -1,0 +1,741 @@
+fileFormatVersion: 2
+guid: ab5da78e8295b1d45a31e56c95a29264
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7145164705542083729
+    second: olum_lazer_6_dagilma_0
+  - first:
+      213: 5467596746138619722
+    second: olum_lazer_6_dagilma_1
+  - first:
+      213: -7335231817687435065
+    second: olum_lazer_6_dagilma_2
+  - first:
+      213: 7714964149401597303
+    second: olum_lazer_6_dagilma_3
+  - first:
+      213: -3956646643278471283
+    second: olum_lazer_6_dagilma_4
+  - first:
+      213: 6176526998904682819
+    second: olum_lazer_6_dagilma_5
+  - first:
+      213: -2643713942790254585
+    second: olum_lazer_6_dagilma_6
+  - first:
+      213: 7508151353824622705
+    second: olum_lazer_6_dagilma_7
+  - first:
+      213: 8258110124217069231
+    second: olum_lazer_6_dagilma_8
+  - first:
+      213: 4771118464306065043
+    second: olum_lazer_6_dagilma_9
+  - first:
+      213: 4837888756141953856
+    second: olum_lazer_6_dagilma_10
+  - first:
+      213: -1784357333995595788
+    second: olum_lazer_6_dagilma_11
+  - first:
+      213: -8123058227198199072
+    second: olum_lazer_6_dagilma_12
+  - first:
+      213: 7823254635672147523
+    second: olum_lazer_6_dagilma_13
+  - first:
+      213: -6399437519852066282
+    second: olum_lazer_6_dagilma_14
+  - first:
+      213: 8573366680443208956
+    second: olum_lazer_6_dagilma_15
+  - first:
+      213: 546480063662777826
+    second: olum_lazer_6_dagilma_16
+  - first:
+      213: 5076162325305504031
+    second: olum_lazer_6_dagilma_17
+  - first:
+      213: 8344310626035467402
+    second: olum_lazer_6_dagilma_18
+  - first:
+      213: 8720606470733273267
+    second: olum_lazer_6_dagilma_19
+  - first:
+      213: -9105076938431835023
+    second: olum_lazer_6_dagilma_20
+  - first:
+      213: 5279884293519703752
+    second: olum_lazer_6_dagilma_21
+  - first:
+      213: -5435003223643816328
+    second: olum_lazer_6_dagilma_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_0
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 171
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6b61889e8647dc90800000000000000
+      internalID: -7145164705542083729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_1
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 163
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4f8ca4a54ec0eb40800000000000000
+      internalID: 5467596746138619722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_2
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 127
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c8f8998685043a90800000000000000
+      internalID: -7335231817687435065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_3
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 119
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 775b4fba40f011b60800000000000000
+      internalID: 7714964149401597303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_4
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 95
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8f15a557da2719c0800000000000000
+      internalID: -3956646643278471283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_5
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 79
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 349b253b49e67b550800000000000000
+      internalID: 6176526998904682819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_6
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 75
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7005d301d24af4bd0800000000000000
+      internalID: -2643713942790254585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_7
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 67
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178b59c50ef423860800000000000000
+      internalID: 7508151353824622705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_8
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 63
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faee3069763ba9270800000000000000
+      internalID: 8258110124217069231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_9
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 63
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39e254ef6fa663240800000000000000
+      internalID: 4771118464306065043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_10
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 51
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04392b40132a32340800000000000000
+      internalID: 4837888756141953856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_11
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 59
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f754da6570bc37e0800000000000000
+      internalID: -1784357333995595788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_12
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 59
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ea79068499154f80800000000000000
+      internalID: -8123058227198199072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_13
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 47
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3469aaa44a8c19c60800000000000000
+      internalID: 7823254635672147523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_14
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 47
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61a29ea3b71a037a0800000000000000
+      internalID: -6399437519852066282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_15
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 39
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf4ccfc7297baf670800000000000000
+      internalID: 8573366680443208956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_16
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 31
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e5e377f8bc759700800000000000000
+      internalID: 546480063662777826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_17
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 27
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f113e0e7db6227640800000000000000
+      internalID: 5076162325305504031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_18
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 27
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a848c58ed42fcc370800000000000000
+      internalID: 8344310626035467402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_19
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 27
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b89702a161d50970800000000000000
+      internalID: 8720606470733273267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_20
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1745b28e3c444a180800000000000000
+      internalID: -9105076938431835023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_21
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 0
+        width: 38
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cef76a7acae54940800000000000000
+      internalID: 5279884293519703752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: olum_lazer_6_dagilma_22
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 3
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e7b9d2d5df294b0800000000000000
+      internalID: -5435003223643816328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      olum_lazer_6_dagilma_0: -7145164705542083729
+      olum_lazer_6_dagilma_1: 5467596746138619722
+      olum_lazer_6_dagilma_10: 4837888756141953856
+      olum_lazer_6_dagilma_11: -1784357333995595788
+      olum_lazer_6_dagilma_12: -8123058227198199072
+      olum_lazer_6_dagilma_13: 7823254635672147523
+      olum_lazer_6_dagilma_14: -6399437519852066282
+      olum_lazer_6_dagilma_15: 8573366680443208956
+      olum_lazer_6_dagilma_16: 546480063662777826
+      olum_lazer_6_dagilma_17: 5076162325305504031
+      olum_lazer_6_dagilma_18: 8344310626035467402
+      olum_lazer_6_dagilma_19: 8720606470733273267
+      olum_lazer_6_dagilma_2: -7335231817687435065
+      olum_lazer_6_dagilma_20: -9105076938431835023
+      olum_lazer_6_dagilma_21: 5279884293519703752
+      olum_lazer_6_dagilma_22: -5435003223643816328
+      olum_lazer_6_dagilma_3: 7714964149401597303
+      olum_lazer_6_dagilma_4: -3956646643278471283
+      olum_lazer_6_dagilma_5: 6176526998904682819
+      olum_lazer_6_dagilma_6: -2643713942790254585
+      olum_lazer_6_dagilma_7: 7508151353824622705
+      olum_lazer_6_dagilma_8: 8258110124217069231
+      olum_lazer_6_dagilma_9: 4771118464306065043
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
