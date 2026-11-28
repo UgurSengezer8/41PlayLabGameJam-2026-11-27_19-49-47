@@ -46,6 +46,7 @@ public class PlayerMovement : MonoBehaviour
     private void Start()
     {
         trailRenderer = GetComponent<TrailRenderer>();
+        SyncFacingWithBool();
     }
     private void Update()
     {
@@ -86,13 +87,13 @@ public class PlayerMovement : MonoBehaviour
         horizontalMovement=context.ReadValue<Vector2>().x;
         if (!isUsing)
         {
-            if (horizontalMovement > 0.01f)
+            if (horizontalMovement > 0.01f&&!Facing)
             {
-                Facing = true;
+                FlipDirection();
             }
-            else if (horizontalMovement < -0.01f)
+            else if (horizontalMovement < -0.01f&&Facing)
             {
-                Facing = false;
+                FlipDirection();
             }
         }
       
@@ -146,7 +147,18 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = Vector2.zero;
         OnDie?.Invoke();
     }
+    public void FlipDirection()
+    {
+        Facing = !Facing;
+        SyncFacingWithBool();
+    }
 
+    private void SyncFacingWithBool()
+    {
+        Vector3 scale = transform.localScale;
+        scale.x = Facing ? Mathf.Abs(scale.x) : -Mathf.Abs(scale.x);
+        transform.localScale = scale;
+    }
     private IEnumerator DashCoroutine()
     {
         canDash = false;
