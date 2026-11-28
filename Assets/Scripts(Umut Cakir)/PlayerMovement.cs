@@ -40,6 +40,7 @@ public class PlayerMovement : MonoBehaviour
     bool canDash = true;
     TrailRenderer trailRenderer;
     [Header("Using")]
+    private bool isPushing = false;
     [SerializeField] private float checkDistance = 1.2f;
     [SerializeField] private LayerMask boxLayer;
     [SerializeField] private LayerMask interactableLayer;
@@ -66,6 +67,10 @@ public class PlayerMovement : MonoBehaviour
 
         bool isWalking = !isUsing && Mathf.Abs(horizontalMovement) > walkThreshold;
         animator.SetBool("isWalking", isWalking);
+        animator.SetBool("isJumping", isJumping);
+        animator.SetBool("isDashing", isDashing);
+        animator.SetBool("isPushing", isPushing);
+
     }
 
     private void FixedUpdate()
@@ -83,10 +88,12 @@ public class PlayerMovement : MonoBehaviour
         {
             currentBox = box;
             currentBox.Push(horizontalMovement);
+            isPushing=true;
         }
         else
         {
             StopCurrentBox();
+            isPushing = false;
         }
     }
     public void Move(InputAction.CallbackContext context)
