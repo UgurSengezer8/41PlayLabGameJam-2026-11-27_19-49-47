@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour, IPlayerActor
 {
+    #region Variables
     public Rigidbody2D rb;
     [SerializeField]
     private Animator animator;
@@ -46,6 +47,7 @@ public class PlayerMovement : MonoBehaviour, IPlayerActor
     private bool isUsing;
     [SerializeField]
     private bool isDead;
+<<<<<<< HEAD
 
     // ---------- IPlayerActor (harita mekanikleri bunları kullanıyor) ----------
     private Vector3 spawnPos;
@@ -59,6 +61,14 @@ public class PlayerMovement : MonoBehaviour, IPlayerActor
     private void OnDisable() => PlaybackState.OnReset -= ResetPlayer;
     // ---------------------------------------------------------------------------
 
+=======
+    [Header("ToggleMove")]
+    private bool isToggleMoving;
+    private float toggleMoveDirection = 1f;
+    [Header("Waiting")]
+    private bool isWaiting;
+    #endregion
+>>>>>>> UmutCakir
     private void Start()
     {
         trailRenderer = GetComponent<TrailRenderer>();
@@ -109,27 +119,135 @@ public class PlayerMovement : MonoBehaviour, IPlayerActor
             isPushing = false;
         }
     }
-    public void Move(InputAction.CallbackContext context)
+    #region Mechanics
+    public void SetMoveInput(float x)
     {
-        horizontalMovement=context.ReadValue<Vector2>().x;
+        horizontalMovement = x;
+
         if (!isUsing)
         {
-            if (horizontalMovement > 0.01f&&!Facing)
+            if (horizontalMovement > 0.01f && !Facing)
             {
                 FlipDirection();
             }
-            else if (horizontalMovement < -0.01f&&Facing)
+            else if (horizontalMovement < -0.01f && Facing)
             {
                 FlipDirection();
             }
         }
-      
+    }
+
+    public void ToggleMove()
+    {
+        if (isDead)
+        {
+            return;
+        }
+
+        if (isToggleMoving)
+        {
+            isToggleMoving = false;
+            SetMoveInput(0f);
+        }
+        else
+        {
+            isToggleMoving = true;
+            float dir = toggleMoveDirection;
+            SetMoveInput(dir);
+        }
+    }
+
+    public void ToggleMoveInDirection(float direction)
+    {
+        if (isDead)
+        {
+            return;
+        }
+
+        if (isToggleMoving && Mathf.Approximately(toggleMoveDirection, direction))
+        {
+            isToggleMoving = false;
+            SetMoveInput(0f);
+        }
+        else
+        {
+            toggleMoveDirection = Mathf.Sign(direction);
+            isToggleMoving = true;
+            SetMoveInput(toggleMoveDirection);
+        }
+    }
+
+    public void ToggleWait()
+    {
+        SetWaiting(!isWaiting);
+    }
+
+    public void SetWaiting(bool waitingState)
+    {
+        isWaiting = waitingState;
+
+        if (isWaiting)
+        {
+            horizontalMovement = 0f;
+            isUsing = false;
+            isPushing = false;
+            StopCurrentBox();
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+        }
+    }
+
+    public void TriggerDash()
+    {
+        if (!isDead && canDash && !isDashing)
+        {
+            StartCoroutine(DashCoroutine());
+        }
+    }
+
+    public void SetUsing(bool usingState)
+    {
+        if (usingState)
+        {
+            isUsing = true;
+            InteractIfPossible();
+        }
+        else
+        {
+            isUsing = false;
+            isPushing = false;
+            StopCurrentBox();
+        }
+    }
+
+    public void StartJump()
+    {
+        if (!isDead && canJump)
+        {
+            canJump = false;
+            isJumping = true;
+            rb.AddForce(Vector2.up * jumpPower, ForceMode2D.Impulse);
+        }
+    }
+
+    public void CancelJump()
+    {
+        if (isJumping && rb.linearVelocity.y > 0f)
+        {
+            isJumping = false;
+            rb.AddForce(Vector2.down * (rb.linearVelocity.y * (1f - jumpCutMultiplier) * rb.mass), ForceMode2D.Impulse);
+        }
+    }
+    #endregion
+    #region Input System Callbacks
+    public void Move(InputAction.CallbackContext context)
+    {
+        SetMoveInput(context.ReadValue<Vector2>().x);
     }
     public void Dash(InputAction.CallbackContext context)
     {
-        if (context.performed && canDash)
+        if (context.performed)
         {
-            StartCoroutine(DashCoroutine());
+            TriggerDash();
         }
     }
 
@@ -137,30 +255,25 @@ public class PlayerMovement : MonoBehaviour, IPlayerActor
     {
         if (context.started)
         {
-            isUsing = true;
-            InteractIfPossible();
+            SetUsing(true);
         }
         else if (context.canceled)
         {
-            isUsing = false;
-            StopCurrentBox();
+            SetUsing(false);
         }
     }
     public void Jump(InputAction.CallbackContext context)
     {
-        if (context.performed && canJump)
+        if (context.performed)
         {
-            canJump = false;
-            isJumping = true;
-            rb.AddForce(Vector2.up * jumpPower, ForceMode2D.Impulse);
+            StartJump();
         }
-        else if (context.canceled && isJumping && rb.linearVelocity.y > 0f)
+        else if (context.canceled)
         {
-            isJumping = false;
-            rb.AddForce(Vector2.down * (rb.linearVelocity.y * (1f - jumpCutMultiplier) * rb.mass), ForceMode2D.Impulse);
+            CancelJump();
         }
     }
-
+    #endregion
     public void Die()
     {
         if (isDead)
@@ -168,6 +281,7 @@ public class PlayerMovement : MonoBehaviour, IPlayerActor
             return;
         }
         isDead = true;
+        animator.SetBool("isDead", isDead);
         horizontalMovement = 0f;
         isUsing = false;
         StopCurrentBox();
