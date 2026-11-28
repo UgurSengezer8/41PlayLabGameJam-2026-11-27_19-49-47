@@ -4,9 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
-//public class PlayerController : MonoBehaviour //zeynepteki IPlayerActor interfacei implement edildi
-
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour, IPlayerActor
 {
     public Rigidbody2D rb;
     [SerializeField]
@@ -48,9 +46,23 @@ public class PlayerMovement : MonoBehaviour
     private bool isUsing;
     [SerializeField]
     private bool isDead;
+
+    // ---------- IPlayerActor (harita mekanikleri bunları kullanıyor) ----------
+    private Vector3 spawnPos;
+    Rigidbody2D IPlayerActor.Body => rb;
+    bool IPlayerActor.IsDashing => isDashing;
+    int IPlayerActor.Facing => Facing ? 1 : -1;      // mekanikler +1 / -1 bekliyor, bool Facing aynen duruyor
+    public event System.Action OnDash;               // dash başlayınca invoke ediliyor (Fan kullanıyor)
+    // Die() ve FlipDirection() zaten public, interface'i otomatik karşılıyor
+
+    private void OnEnable() => PlaybackState.OnReset += ResetPlayer;
+    private void OnDisable() => PlaybackState.OnReset -= ResetPlayer;
+    // ---------------------------------------------------------------------------
+
     private void Start()
     {
         trailRenderer = GetComponent<TrailRenderer>();
+        spawnPos = transform.position;
         SyncFacingWithBool();
     }
     private void Update()
@@ -69,7 +81,7 @@ public class PlayerMovement : MonoBehaviour
         animator.SetBool("isWalking", isWalking);
         animator.SetBool("isJumping", isJumping);
         animator.SetBool("isPushing", isPushing);   
-        Debug.Log("isPushing: " + isPushing);
+        // Debug.Log("isPushing: " + isPushing);   // her frame console'u dolduruyordu
 
     }
 
@@ -162,6 +174,33 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = Vector2.zero;
         OnDie?.Invoke();
     }
+
+    // PlaybackState.ResetMap() çağrılınca karakteri başlangıç noktasına döndürür
+    public void ResetPlayer()
+    {
+        StopAllCoroutines();
+        isDead = false;
+        isDashing = false;
+        canDash = true;
+        canJump = true;
+        isJumping = false;
+        isUsing = false;
+        isPushing = false;
+        horizontalMovement = 0f;
+        StopCurrentBox();
+        rb.linearVelocity = Vector2.zero;
+        rb.position = spawnPos;
+        transform.position = spawnPos;
+        Facing = true;
+        SyncFacingWithBool();
+        if (trailRenderer != null)
+        {
+            trailRenderer.emitting = false;
+            trailRenderer.Clear();
+        }
+        animator.SetBool("isDashing", false);
+    }
+
     public void FlipDirection()
     {
         Facing = !Facing;
@@ -178,11 +217,12 @@ public class PlayerMovement : MonoBehaviour
     {
         canDash = false;
         isDashing = true;
+        OnDash?.Invoke();                               // Fan karakteri bırakıyor
         animator.SetBool("isDashing", isDashing);
         trailRenderer.emitting = true;
         float dashdirection = Facing ? 1f : -1f;
         rb.linearVelocity=new Vector2(dashdirection * dashSpeed,rb.linearVelocity.y);//Dash movement
-        Debug.Log("Çalışıyor");
+        // Debug.Log("Çalışıyor");
         yield return new WaitForSeconds(dashDuration);
         rb.linearVelocity=new Vector2(0f,rb.linearVelocity.y);//Reset horizontal velocity after dash
         isDashing=false;
