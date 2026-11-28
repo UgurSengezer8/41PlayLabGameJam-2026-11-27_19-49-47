@@ -76,7 +76,6 @@ public class TimeLine : MonoBehaviour
         if (maxCount > time)
         {
             time += Time.deltaTime;
-            Debug.Log(time);
         }
         else
         {
@@ -100,6 +99,7 @@ public class TimeLine : MonoBehaviour
             Debug.LogWarning("Timeline üzerinde boş alanlar var!");
             return;
         }
+        stoping = false;
 
         // 1. Sıralı diziyi üret
         EylemKomutu[] komutlar = EylemDizisiOlustur();
