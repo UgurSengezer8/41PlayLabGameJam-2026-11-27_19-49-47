@@ -1,12 +1,11 @@
 using System.Collections;
 using UnityEngine;
-//portalda
 
 [RequireComponent(typeof(Collider2D))]
 public class Portal : MonoBehaviour
 {
     [SerializeField] private Portal target;
-    [SerializeField] private Transform exitPoint; 
+    [SerializeField] private Transform exitPoint;   
     [SerializeField] private float cooldown = 0.5f; 
     [SerializeField] private bool keepVelocity = true;
 

@@ -1,5 +1,5 @@
 using UnityEngine;
-//duvarda
+
 public class DirectionWall : MonoBehaviour
 {
     [SerializeField] private float cooldown = 0.2f;
@@ -16,7 +16,8 @@ public class DirectionWall : MonoBehaviour
 
         Vector2 n = collision.GetContact(0).normal;
         if (Mathf.Abs(n.x) < 0.5f) return;
-        if (n.x * player.Facing > 0f) return;
+        float dx = transform.position.x - player.Body.position.x;
+        if (dx * player.Facing <= 0f) return;
 
         lastFlip = Time.time;
         player.FlipDirection();

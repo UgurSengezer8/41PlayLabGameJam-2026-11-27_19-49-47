@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-//basınç plakasında
 
 [RequireComponent(typeof(Collider2D))]
 public class PressurePlate : MonoBehaviour
@@ -32,7 +31,7 @@ public class PressurePlate : MonoBehaviour
     }
 
     private static bool IsValid(Collider2D c) =>
-        c.GetComponentInParent<IPlayerActor>() != null || c.GetComponentInParent<PushableBox>() != null;
+        c.GetComponentInParent<IPlayerActor>() != null || c.GetComponentInParent<MovableBox>() != null;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
