@@ -4,7 +4,6 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
-//FlipDirection() ve Die() eklencek
 //public class PlayerController : MonoBehaviour //zeynepteki IPlayerActor interfacei implement edildi
 
 public class PlayerMovement : MonoBehaviour
@@ -47,6 +46,7 @@ public class PlayerMovement : MonoBehaviour
 
     private MovableBox currentBox;
     private bool isUsing;
+    [SerializeField]
     private bool isDead;
     private void Start()
     {
@@ -68,8 +68,8 @@ public class PlayerMovement : MonoBehaviour
         bool isWalking = !isUsing && Mathf.Abs(horizontalMovement) > walkThreshold;
         animator.SetBool("isWalking", isWalking);
         animator.SetBool("isJumping", isJumping);
-        animator.SetBool("isDashing", isDashing);
-        animator.SetBool("isPushing", isPushing);
+        animator.SetBool("isPushing", isPushing);   
+        Debug.Log("isPushing: " + isPushing);
 
     }
 
@@ -78,6 +78,7 @@ public class PlayerMovement : MonoBehaviour
         if (!isUsing)
         {
             StopCurrentBox();
+            isPushing = false;
             return;
         }
 
@@ -177,6 +178,7 @@ public class PlayerMovement : MonoBehaviour
     {
         canDash = false;
         isDashing = true;
+        animator.SetBool("isDashing", isDashing);
         trailRenderer.emitting = true;
         float dashdirection = Facing ? 1f : -1f;
         rb.linearVelocity=new Vector2(dashdirection * dashSpeed,rb.linearVelocity.y);//Dash movement
@@ -184,6 +186,7 @@ public class PlayerMovement : MonoBehaviour
         yield return new WaitForSeconds(dashDuration);
         rb.linearVelocity=new Vector2(0f,rb.linearVelocity.y);//Reset horizontal velocity after dash
         isDashing=false;
+        animator.SetBool("isDashing", isDashing);
         trailRenderer.emitting = false;
         yield return new WaitForSeconds(dashCooldown);
         canDash = true;
