@@ -47,7 +47,7 @@ public class PlayerMovement : MonoBehaviour, IPlayerActor
     private bool isUsing;
     [SerializeField]
     private bool isDead;
-<<<<<<< HEAD
+
 
     // ---------- IPlayerActor (harita mekanikleri bunları kullanıyor) ----------
     private Vector3 spawnPos;
@@ -61,14 +61,13 @@ public class PlayerMovement : MonoBehaviour, IPlayerActor
     private void OnDisable() => PlaybackState.OnReset -= ResetPlayer;
     // ---------------------------------------------------------------------------
 
-=======
     [Header("ToggleMove")]
     private bool isToggleMoving;
     private float toggleMoveDirection = 1f;
     [Header("Waiting")]
     private bool isWaiting;
     #endregion
->>>>>>> UmutCakir
+
     private void Start()
     {
         trailRenderer = GetComponent<TrailRenderer>();
