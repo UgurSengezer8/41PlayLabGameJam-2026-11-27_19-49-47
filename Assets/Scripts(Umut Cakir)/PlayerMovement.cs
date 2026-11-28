@@ -10,6 +10,10 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     public Rigidbody2D rb;
+    [SerializeField]
+    private Animator animator;
+    [SerializeField]
+    private float walkThreshold = 0.1f;
     public bool Facing = true;
     [Header("Events")]
     [SerializeField]
@@ -59,6 +63,9 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
         rb.linearVelocity = new Vector2(horizontalMovement * moveSpeed, rb.linearVelocity.y);
+
+        bool isWalking = !isUsing && Mathf.Abs(horizontalMovement) > walkThreshold;
+        animator.SetBool("isWalking", isWalking);
     }
 
     private void FixedUpdate()
