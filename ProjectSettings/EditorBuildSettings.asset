@@ -9,13 +9,13 @@ EditorBuildSettings:
     path: Assets/DenekMenu/AnaMenu.unity
     guid: 770c0b9ff2a8c7946a80977f28d098e3
   - enabled: 1
-    path: Assets/Scenes/Level01.unity
+    path: Assets/Scenes/Level02.unity
     guid: 58d812f7edba970439a7b32af0aa6233
   - enabled: 1
     path: Assets/Scenes/Level02.unity
     guid: 3797a31c45d57f5448114a51a91e108f
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
+    path: Assets/Scenes/Timeline.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 94fc8e84105bbf242a404115e8840b21, type: 3}
