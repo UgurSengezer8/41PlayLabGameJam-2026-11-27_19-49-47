@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UIElements.Experimental;
 
 public class DirectionWall : MonoBehaviour
 {
@@ -13,11 +14,11 @@ public class DirectionWall : MonoBehaviour
         if (Time.time - lastFlip < cooldown) return;
         var player = collision.collider.GetComponentInParent<IPlayerActor>();
         if (player == null) return;
-
         Vector2 n = collision.GetContact(0).normal;
         if (Mathf.Abs(n.x) < 0.5f) return;
         float dx = transform.position.x - player.Body.position.x;
         if (dx * player.Facing <= 0f) return;
+
 
         lastFlip = Time.time;
         player.FlipDirection();
