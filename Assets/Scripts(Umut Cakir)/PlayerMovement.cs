@@ -3,17 +3,24 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements.Experimental;
 
 public class PlayerMovement : MonoBehaviour, IPlayerActor
 {
     #region Variables
+    public static PlayerMovement Instance;
     public Rigidbody2D rb;
+
     [SerializeField]
     private Animator animator;
     [SerializeField]
     private float walkThreshold = 0.1f;
     public bool Facing = true;
-    [Header("Events")]
+    public float duration;
+    public GameObject player;
+    public GameObject SpawnPoint;
+
+
     [SerializeField]
     private UnityEvent OnDie;
     [SerializeField]
@@ -40,6 +47,7 @@ public class PlayerMovement : MonoBehaviour, IPlayerActor
     [Header("Using")]
     private bool isPushing = false;
     [SerializeField] private float checkDistance = 1.2f;
+    [SerializeField] private float normalGravityScale = 1.2f;
     [SerializeField] private LayerMask boxLayer;
     [SerializeField] private LayerMask interactableLayer;
 
@@ -47,7 +55,8 @@ public class PlayerMovement : MonoBehaviour, IPlayerActor
     private bool isUsing;
     [SerializeField]
     private bool isDead;
-
+    bool yercekimiTersMi = false;
+    
 
     // ---------- IPlayerActor (harita mekanikleri bunları kullanıyor) ----------
     private Vector3 spawnPos;
@@ -67,15 +76,28 @@ public class PlayerMovement : MonoBehaviour, IPlayerActor
     [Header("Waiting")]
     private bool isWaiting;
     #endregion
+    private void Awake()
+    {
+        
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
 
+        // 3. İlk ve tek kopya olarak kendini ata
+        Instance = this;
+    }
     private void Start()
     {
+        
         trailRenderer = GetComponent<TrailRenderer>();
         spawnPos = transform.position;
         SyncFacingWithBool();
     }
     private void Update()
     {
+        duration = Facing ? 0f : -1f;
         if (isDead)
         {
             return;
@@ -104,6 +126,7 @@ public class PlayerMovement : MonoBehaviour, IPlayerActor
         }
 
         Vector2 dir = Facing ? Vector2.right : Vector2.left;
+        Debug.Log(dir);
         RaycastHit2D hit = Physics2D.Raycast(transform.position, dir, checkDistance, boxLayer);
 
         if (hit.collider != null && hit.collider.TryGetComponent<MovableBox>(out MovableBox box) && Mathf.Abs(horizontalMovement) > 0.01f)
@@ -180,7 +203,28 @@ public class PlayerMovement : MonoBehaviour, IPlayerActor
     {
         SetWaiting(!isWaiting);
     }
+    public void GravityArti()
+    {
+        yercekimiTersMi = false;
+        rb.gravityScale = Mathf.Abs(normalGravityScale);
 
+        // Karakterin görselini düzelt (Y eksenini pozitif yap)
+        Vector3 olcek = transform.localScale;
+        olcek.y = Mathf.Abs(olcek.y);
+        transform.localScale = olcek;
+    }
+
+    // 2. Yerçekimini Tersine (Yukarı Doğru) Çeviren Fonksiyon
+    public void GravityEksi()
+    {
+        yercekimiTersMi = true;
+        rb.gravityScale = -Mathf.Abs(normalGravityScale);
+
+        // Karakteri tavanda yürüyecek şekilde baş aşağı çevir
+        Vector3 olcek = transform.localScale;
+        olcek.y = -Mathf.Abs(olcek.y);
+        transform.localScale = olcek;
+    }
     public void SetWaiting(bool waitingState)
     {
         isWaiting = waitingState;
@@ -291,6 +335,7 @@ public class PlayerMovement : MonoBehaviour, IPlayerActor
     // PlaybackState.ResetMap() çağrılınca karakteri başlangıç noktasına döndürür
     public void ResetPlayer()
     {
+
         StopAllCoroutines();
         isDead = false;
         isDashing = false;
@@ -305,6 +350,7 @@ public class PlayerMovement : MonoBehaviour, IPlayerActor
         rb.position = spawnPos;
         transform.position = spawnPos;
         Facing = true;
+        gameObject.transform.position = SpawnPoint.transform.position;
         SyncFacingWithBool();
         if (trailRenderer != null)
         {

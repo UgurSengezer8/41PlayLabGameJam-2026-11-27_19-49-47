@@ -47,6 +47,7 @@ public class TimeLine : MonoBehaviour
     {
         public EylemTipi eylem;
         public float sure;
+        public float baslangicSaniyesi;
     }
 
     private void Awake()
@@ -133,6 +134,7 @@ public class TimeLine : MonoBehaviour
             Debug.LogWarning("1. Kanal (Yürüme/Bekleme) üzerinde boş alanlar var! Başlatmak için 1. kanalı doldurun.");
             return;
         }
+        PlayerMovement.Instance.ResetPlayer();
 
         stoping = false;
 
@@ -140,6 +142,10 @@ public class TimeLine : MonoBehaviour
         EylemKomutu[] komutlar1 = EylemDizisiOlustur(0);
         EylemKomutu[] komutlar2 = EylemDizisiOlustur(1);
         EylemKomutu[] komutlar3 = EylemDizisiOlustur(2);
+        Debug.Log(komutlar1);
+        Debug.Log(komutlar2);
+        Debug.Log(komutlar3);
+
 
         // 3 Coroutine'i AYNI ANDA başlat
         StartCoroutine(KomutlariUygula(komutlar1, 1));
@@ -149,17 +155,67 @@ public class TimeLine : MonoBehaviour
 
     private IEnumerator KomutlariUygula(EylemKomutu[] komutlar, int kanalNo)
     {
+        float gecenZaman = 0f;
         foreach (EylemKomutu komut in komutlar)
         {
             // Burada karakter/fizik yöneticisine eylemi iletebilirsin:
             // Örn: YercekimiArti -> yerçekimini normal/pozitif yap, YercekimiEksi -> yerçekimini tersine çevir
+            float boslukSuresi = komut.baslangicSaniyesi - gecenZaman;
+            if (boslukSuresi > 0.001f)
+            {
+                yield return new WaitForSeconds(boslukSuresi);
+                gecenZaman += boslukSuresi;
+            }
+            switch (komut.eylem)
+            {
+                case EylemTipi.Yuru:
+                    PlayerMovement.Instance.ToggleMove();
+                    PlayerMovement.Instance.ToggleMoveInDirection(PlayerMovement.Instance.duration);
+                    Debug.Log("yürüdü--------------");
+                    break;
+
+                case EylemTipi.Bekle:
+                    PlayerMovement.Instance.SetWaiting(true);
+                    Debug.Log("bekledi---------------");
+
+                    break;
+
+                case EylemTipi.Zipla:
+                    PlayerMovement.Instance.StartJump();
+                    Debug.Log("Zıpladı--------------------s");
+
+                    break;
+                    
+                case EylemTipi.YercekimiArti:
+                    PlayerMovement.Instance.GravityArti();
+                    break;
+
+                case EylemTipi.YercekimiEksi:
+                    PlayerMovement.Instance.GravityEksi();
+                    break;
+
+                case EylemTipi.BlokItme:
+                   // PlayerMovement.Instance.ToggleMove();
+                   // PlayerMovement.Instance.ToggleMoveInDirection(PlayerMovement.Instance.duration);
+                    PlayerMovement.Instance.SetUsing(true);
+                    break;
+                case EylemTipi.Atilma:
+                    PlayerMovement.Instance.TriggerDash();
+                    break;
+
+                default:
+                    Debug.LogWarning($"Tanımsız eylem tipi: {komut.eylem}");
+                    break;
+            }
             Debug.Log($"[Kanal {kanalNo}] Şu an yapılıyor: {komut.eylem} ({komut.sure:F1} sn)");
+            
             yield return new WaitForSeconds(komut.sure);
+            gecenZaman += komut.sure;
         }
 
         Debug.Log($"[Kanal {kanalNo}] Tüm komutlar tamamlandı!");
     }
-
+    
     public float getCurrentTime()
     {
         return time;
@@ -271,32 +327,17 @@ public class TimeLine : MonoBehaviour
         List<TimeBlockData> hedefListe = GetChannelList(channelIndex);
         var siraliBloklar = hedefListe.OrderBy(b => b.baslangicSaniyesi).ToList();
 
-        List<EylemKomutu> komutListesi = new List<EylemKomutu>();
-        float mevcutZaman = 0f;
+        EylemKomutu[] dizi = new EylemKomutu[siraliBloklar.Count];
 
-        foreach (var blok in siraliBloklar)
+        for (int i = 0; i < siraliBloklar.Count; i++)
         {
-            // 2. ve 3. kanallarda blokların arasındaki boş süreleri Bekle olarak ekle ki zamanlama kaymasın
-            float boslukSuresi = blok.baslangicSaniyesi - mevcutZaman;
-            if (boslukSuresi > 0.01f)
+            dizi[i] = new EylemKomutu
             {
-                komutListesi.Add(new EylemKomutu
-                {
-                    eylem = EylemTipi.Bekle,
-                    sure = boslukSuresi
-                });
-            }
-
-            komutListesi.Add(new EylemKomutu
-            {
-                eylem = blok.eylem,
-                sure = blok.bitisSaniyesi - blok.baslangicSaniyesi
-            });
-
-            mevcutZaman = blok.bitisSaniyesi;
+                eylem = siraliBloklar[i].eylem,
+                baslangicSaniyesi = siraliBloklar[i].baslangicSaniyesi,
+                sure = siraliBloklar[i].bitisSaniyesi - siraliBloklar[i].baslangicSaniyesi
+            };
         }
-
-        EylemKomutu[] dizi = komutListesi.ToArray();
 
         if (channelIndex == 0) calistirilacakDiziKanal1 = dizi;
         else if (channelIndex == 1) calistirilacakDiziKanal2 = dizi;
