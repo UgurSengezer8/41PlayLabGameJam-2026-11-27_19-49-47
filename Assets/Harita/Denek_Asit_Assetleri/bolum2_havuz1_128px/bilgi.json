@@ -1,0 +1,13 @@
+{
+ "kare_sayisi": 16,
+ "fps": 10,
+ "kare_boyutu": [
+  144,
+  56
+ ],
+ "oyundaki_konum": {
+  "x": 256,
+  "y": 184
+ },
+ "asit_yuzeyi_y": 35
+}

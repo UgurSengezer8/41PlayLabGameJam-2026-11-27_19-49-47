@@ -1,0 +1,975 @@
+fileFormatVersion: 2
+guid: d17b13ec338c21742ad1c60b0bc13be8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4339298682825365566
+    second: fx_gravity_up_sheet_0
+  - first:
+      213: -4588977548650012061
+    second: fx_gravity_up_sheet_1
+  - first:
+      213: 7355255736459287914
+    second: fx_gravity_up_sheet_2
+  - first:
+      213: -7520057085663991468
+    second: fx_gravity_up_sheet_3
+  - first:
+      213: 1980069790057422058
+    second: fx_gravity_up_sheet_4
+  - first:
+      213: -5227312259372174323
+    second: fx_gravity_up_sheet_5
+  - first:
+      213: 4920013534106205972
+    second: fx_gravity_up_sheet_6
+  - first:
+      213: -5316269381295511980
+    second: fx_gravity_up_sheet_7
+  - first:
+      213: -8408351171224695450
+    second: fx_gravity_up_sheet_8
+  - first:
+      213: 6346664614406258792
+    second: fx_gravity_up_sheet_9
+  - first:
+      213: 7325224191980434197
+    second: fx_gravity_up_sheet_10
+  - first:
+      213: 5799449224846077066
+    second: fx_gravity_up_sheet_11
+  - first:
+      213: -558209688943885472
+    second: fx_gravity_up_sheet_12
+  - first:
+      213: -1361408399433199775
+    second: fx_gravity_up_sheet_13
+  - first:
+      213: 4236165019951129441
+    second: fx_gravity_up_sheet_14
+  - first:
+      213: 6084608935471299734
+    second: fx_gravity_up_sheet_15
+  - first:
+      213: -6990818366183183313
+    second: fx_gravity_up_sheet_16
+  - first:
+      213: 522650338945759920
+    second: fx_gravity_up_sheet_17
+  - first:
+      213: 1615199019592186422
+    second: fx_gravity_up_sheet_18
+  - first:
+      213: -7561302129495350216
+    second: fx_gravity_up_sheet_19
+  - first:
+      213: -3531838276404165381
+    second: fx_gravity_up_sheet_20
+  - first:
+      213: 8273945035907835648
+    second: fx_gravity_up_sheet_21
+  - first:
+      213: 2583178956253770422
+    second: fx_gravity_up_sheet_22
+  - first:
+      213: -6299355585476923947
+    second: fx_gravity_up_sheet_23
+  - first:
+      213: 7693801080998186654
+    second: fx_gravity_up_sheet_24
+  - first:
+      213: -7690533457994041970
+    second: fx_gravity_up_sheet_25
+  - first:
+      213: 3788758678946003894
+    second: fx_gravity_up_sheet_26
+  - first:
+      213: 3474763032387208837
+    second: fx_gravity_up_sheet_27
+  - first:
+      213: -3785336742628226300
+    second: fx_gravity_up_sheet_28
+  - first:
+      213: -175710522557936255
+    second: fx_gravity_up_sheet_29
+  - first:
+      213: -3863828256890831379
+    second: fx_gravity_up_sheet_30
+  - first:
+      213: 5871463224536411367
+    second: fx_gravity_up_sheet_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 30
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c7afdba6d6b7c3c0800000000000000
+      internalID: -4339298682825365566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 30
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3622972ab3da050c0800000000000000
+      internalID: -4588977548650012061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 34
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6d5fcb5f1e131660800000000000000
+      internalID: 7355255736459287914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 34
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 459a65e6ce363a790800000000000000
+      internalID: -7520057085663991468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 29
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aecdad2bbfe9a7b10800000000000000
+      internalID: 1980069790057422058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 29
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d04b312123bd477b0800000000000000
+      internalID: -5227312259372174323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 22
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41fb38eed36674440800000000000000
+      internalID: 4920013534106205972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 22
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 456689d1a21d836b0800000000000000
+      internalID: -5316269381295511980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 26
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66d896cb8298f4b80800000000000000
+      internalID: -8408351171224695450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 26
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8600a3a37d1e31850800000000000000
+      internalID: 6346664614406258792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 21
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5137717879c68a560800000000000000
+      internalID: 7325224191980434197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 21
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8c6ddbd758cb7050800000000000000
+      internalID: 5799449224846077066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_12
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 25
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0638154de37d048f0800000000000000
+      internalID: -558209688943885472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_13
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 25
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16f0d85164e4b1de0800000000000000
+      internalID: -1361408399433199775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_14
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 13
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1636f1834a1e9ca30800000000000000
+      internalID: 4236165019951129441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_15
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 13
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69c3fe3d69fd07450800000000000000
+      internalID: 6084608935471299734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_16
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 17
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2cef522cbf9bfe90800000000000000
+      internalID: -6990818366183183313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_17
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 17
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ba7992d6b3d04700800000000000000
+      internalID: 522650338945759920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_18
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 12
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63af95c53f65a6610800000000000000
+      internalID: 1615199019592186422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_19
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 12
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 834660456cbd01790800000000000000
+      internalID: -7561302129495350216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_20
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 16
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf44dc2dcc36cfec0800000000000000
+      internalID: -3531838276404165381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_21
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 16
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 007a4644c25f2d270800000000000000
+      internalID: 8273945035907835648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_22
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 0
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b235ce039b49d320800000000000000
+      internalID: 2583178956253770422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_23
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 9
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dd66cd68713498a0800000000000000
+      internalID: -6299355585476923947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_24
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 4
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9ec965d15fd5ca60800000000000000
+      internalID: 7693801080998186654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_25
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 4
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e85320fe09cb54590800000000000000
+      internalID: -7690533457994041970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_26
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 8
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bb314ed1ff549430800000000000000
+      internalID: 3788758678946003894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_27
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 0
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58649106196d83030800000000000000
+      internalID: 3474763032387208837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_28
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 0
+        width: 17
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40b0964c948c77bc0800000000000000
+      internalID: -3785336742628226300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_29
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 0
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18dc2afe530cf8df0800000000000000
+      internalID: -175710522557936255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_30
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 0
+        width: 19
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dedb7eafbace06ac0800000000000000
+      internalID: -3863828256890831379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_gravity_up_sheet_31
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 2
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ec2342c1b0ab7150800000000000000
+      internalID: 5871463224536411367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fx_gravity_up_sheet_0: -4339298682825365566
+      fx_gravity_up_sheet_1: -4588977548650012061
+      fx_gravity_up_sheet_10: 7325224191980434197
+      fx_gravity_up_sheet_11: 5799449224846077066
+      fx_gravity_up_sheet_12: -558209688943885472
+      fx_gravity_up_sheet_13: -1361408399433199775
+      fx_gravity_up_sheet_14: 4236165019951129441
+      fx_gravity_up_sheet_15: 6084608935471299734
+      fx_gravity_up_sheet_16: -6990818366183183313
+      fx_gravity_up_sheet_17: 522650338945759920
+      fx_gravity_up_sheet_18: 1615199019592186422
+      fx_gravity_up_sheet_19: -7561302129495350216
+      fx_gravity_up_sheet_2: 7355255736459287914
+      fx_gravity_up_sheet_20: -3531838276404165381
+      fx_gravity_up_sheet_21: 8273945035907835648
+      fx_gravity_up_sheet_22: 2583178956253770422
+      fx_gravity_up_sheet_23: -6299355585476923947
+      fx_gravity_up_sheet_24: 7693801080998186654
+      fx_gravity_up_sheet_25: -7690533457994041970
+      fx_gravity_up_sheet_26: 3788758678946003894
+      fx_gravity_up_sheet_27: 3474763032387208837
+      fx_gravity_up_sheet_28: -3785336742628226300
+      fx_gravity_up_sheet_29: -175710522557936255
+      fx_gravity_up_sheet_3: -7520057085663991468
+      fx_gravity_up_sheet_30: -3863828256890831379
+      fx_gravity_up_sheet_31: 5871463224536411367
+      fx_gravity_up_sheet_4: 1980069790057422058
+      fx_gravity_up_sheet_5: -5227312259372174323
+      fx_gravity_up_sheet_6: 4920013534106205972
+      fx_gravity_up_sheet_7: -5316269381295511980
+      fx_gravity_up_sheet_8: -8408351171224695450
+      fx_gravity_up_sheet_9: 6346664614406258792
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
