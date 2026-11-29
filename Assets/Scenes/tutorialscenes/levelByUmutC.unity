@@ -1046,8 +1046,8 @@ MonoBehaviour:
   followSpeed: 6
   verticalDeadZone: 1
   useBounds: 1
-  boundsMin: {x: -1, y: -3}
-  boundsMax: {x: 61, y: 10}
+  boundsMin: {x: -10, y: -2}
+  boundsMax: {x: 50, y: 14}
   pixelSnap: 1
   pixelsPerUnit: 32
 --- !u!1001 &1115843714
