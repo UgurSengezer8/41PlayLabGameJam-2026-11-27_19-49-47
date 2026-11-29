@@ -1,57 +1,54 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.Android.Gradle;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class TimeLine : MonoBehaviour
 {
     public Slider timeLine;
-    [SerializeField]
-    TimeCountingController timeCountingController;
+    [SerializeField] TimeCountingController timeCountingController;
     float time;
-    public EylemKomutu[] calistirilacakDizi;
+
+    [Header("Kanal Dizileri (Inspector'dan Kontrol İçin)")]
+    public EylemKomutu[] calistirilacakDiziKanal1;
+    public EylemKomutu[] calistirilacakDiziKanal2;
+    public EylemKomutu[] calistirilacakDiziKanal3;
+
     public float maxCount;
-    public bool stoping;
+    public bool stoping = true;
     public static TimeLine Instance { get; private set; }
-    public List<TimeBlockData> blocks = new List<TimeBlockData>();
+
+    [Header("3 Kanal Listeleri ve Parentları")]
+    public List<TimeBlockData> channel1Blocks = new List<TimeBlockData>();
+    public List<TimeBlockData> channel2Blocks = new List<TimeBlockData>();
+    public List<TimeBlockData> channel3Blocks = new List<TimeBlockData>();
+
+    public GameObject TimeParent1; // 1. Kanal (Yürü / Bekle)
+    public GameObject TimeParent2; // 2. Kanal (Zıpla)
+    public GameObject TimeParent3; // 3. Kanal (Yerçekimi + / Yerçekimi -)
+
     public GameObject bekleBlockPrefab;
-    public GameObject TimeParent;
     public bool silmeModuAktif = false;
+
     public enum EylemTipi
     {
         Bekle,
         Yuru,
         Zipla,
+        YercekimiArti,
+        YercekimiEksi,
+        BlokItme,
+        Atilma
     }
+
+    [System.Serializable]
     public struct EylemKomutu
     {
         public EylemTipi eylem;
-        public float sure; 
+        public float sure;
     }
-    public void SilmeModunuDegistir()
-    {
-        silmeModuAktif = !silmeModuAktif;
 
-        
-        Debug.Log("Silme Modu: " + (silmeModuAktif ? "AÇIK" : "KAPALI"));
-    }
-    public void BloguSil(TimeBlock silinecekBlok)
-    {
-        if (silinecekBlok == null) return;
-
-        // 1. Önce veri listesinden çıkar
-        if (blocks.Contains(silinecekBlok.myData))
-        {
-            blocks.Remove(silinecekBlok.myData);
-        }
-
-        // 2. Sahnedeki görsel GameObject'i yok et
-        Destroy(silinecekBlok.gameObject);
-
-    }
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -59,16 +56,14 @@ public class TimeLine : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-
         Instance = this;
     }
+
     private void Start()
     {
-        BlockEkle(bekleBlockPrefab, 0.5f, 0);
-        BlockEkle(bekleBlockPrefab, 0.5f, 3);
-
         timeLine.maxValue = maxCount;
     }
+
     void Update()
     {
         if (stoping) return;
@@ -76,192 +71,237 @@ public class TimeLine : MonoBehaviour
         if (maxCount > time)
         {
             time += Time.deltaTime;
-            Debug.Log(time);
         }
         else
         {
-            Debug.Log("çalıştı");
+            Debug.Log("Timeline tamamlandı");
             stoping = true;
             time = 0;
+        }
+    }
 
+    // İlgili kanalın (0, 1 veya 2) listesini döndüren yardımcı metot
+    public List<TimeBlockData> GetChannelList(int channelIndex)
+    {
+        switch (channelIndex)
+        {
+            case 0: return channel1Blocks;
+            case 1: return channel2Blocks;
+            case 2: return channel3Blocks;
+            default: return channel1Blocks;
+        }
+    }
 
+    public GameObject GetChannelParent(int channelIndex)
+    {
+        switch (channelIndex)
+        {
+            case 0: return TimeParent1;
+            case 1: return TimeParent2;
+            case 2: return TimeParent3;
+            default: return TimeParent1;
+        }
+    }
+
+    public void SilmeModunuDegistir()
+    {
+        silmeModuAktif = !silmeModuAktif;
+        Debug.Log("Silme Modu: " + (silmeModuAktif ? "AÇIK" : "KAPALI"));
+    }
+
+    public void BloguSil(TimeBlock silinecekBlok)
+    {
+        if (silinecekBlok == null) return;
+
+        List<TimeBlockData> hedefListe = GetChannelList(silinecekBlok.myData.channelIndex);
+
+        if (hedefListe.Contains(silinecekBlok.myData))
+        {
+            hedefListe.Remove(silinecekBlok.myData);
         }
 
-        
+        Destroy(silinecekBlok.gameObject);
     }
+
     public void StartingButtonPressed()
     {
-        if (stoping==false)
+        if (!stoping) return;
+
+        // Yalnızca 1. Kanalın (Yürüme / Bekleme) tamamen dolu olması zorunlu
+        if (!TimelineTamamenDoluMu(0))
         {
+            Debug.LogWarning("1. Kanal (Yürüme/Bekleme) üzerinde boş alanlar var! Başlatmak için 1. kanalı doldurun.");
             return;
         }
-        if (!TimelineTamamenDoluMu())
-        {
-            Debug.LogWarning("Timeline üzerinde boş alanlar var!");
-            return;
-        }
 
-        // 1. Sıralı diziyi üret
-        EylemKomutu[] komutlar = EylemDizisiOlustur();
+        stoping = false;
 
-        // 2. Konsolda sırayı doğrula
-        for (int i = 0; i < komutlar.Length; i++)
-        {
-            Debug.Log($"{i + 1}. Sıra -> Eylem: {komutlar[i].eylem}, Süre: {komutlar[i].sure:F1} sn");
-        }
+        // 3 kanal için ayrı komut dizileri oluştur
+        EylemKomutu[] komutlar1 = EylemDizisiOlustur(0);
+        EylemKomutu[] komutlar2 = EylemDizisiOlustur(1);
+        EylemKomutu[] komutlar3 = EylemDizisiOlustur(2);
 
-        // 3. Karakter script'ine gönder veya Coroutine ile sırayla çalıştır
-        StartCoroutine(KomutlariUygula(komutlar));
-
-
+        // 3 Coroutine'i AYNI ANDA başlat
+        StartCoroutine(KomutlariUygula(komutlar1, 1));
+        StartCoroutine(KomutlariUygula(komutlar2, 2));
+        StartCoroutine(KomutlariUygula(komutlar3, 3));
     }
-    private IEnumerator KomutlariUygula(EylemKomutu[] komutlar)
+
+    private IEnumerator KomutlariUygula(EylemKomutu[] komutlar, int kanalNo)
     {
         foreach (EylemKomutu komut in komutlar)
         {
-            // Burada karakterin ilgili hareketini başlat (Örn: karakter.HareketEt(komut.eylem);)
-            Debug.Log($"Şu an yapılıyor: {komut.eylem} ({komut.sure} saniye boyunca)");
-
-            // Bloğun süresi kadar bekle, bitince otomatik sıradaki dizi elemanına geçer
+            // Burada karakter/fizik yöneticisine eylemi iletebilirsin:
+            // Örn: YercekimiArti -> yerçekimini normal/pozitif yap, YercekimiEksi -> yerçekimini tersine çevir
+            Debug.Log($"[Kanal {kanalNo}] Şu an yapılıyor: {komut.eylem} ({komut.sure:F1} sn)");
             yield return new WaitForSeconds(komut.sure);
         }
 
-        Debug.Log("Tüm timeline tamamlandı!");
+        Debug.Log($"[Kanal {kanalNo}] Tüm komutlar tamamlandı!");
     }
+
     public float getCurrentTime()
     {
         return time;
     }
-    public void BlockEkle(GameObject prefab,float duration,float startingMinutes)
+
+    public void BlockEkle(GameObject prefab, float duration, float startingMinutes, int channelIndex, EylemTipi eylem = EylemTipi.Bekle)
     {
-        
-        GameObject block = GameObject.Instantiate(prefab, TimeParent.transform);
-        TimeBlockData tmData1 = new TimeBlockData();
-        tmData1.baslangicSaniyesi = startingMinutes;
-        tmData1.saniye = duration;
-        tmData1.bitisSaniyesi = startingMinutes+duration;
-        tmData1.eylem = EylemTipi.Bekle;
-        block.GetComponent<TimeBlock>().myData = tmData1;
-        blocks.Add(tmData1);
+        GameObject hedefParent = GetChannelParent(channelIndex);
+        List<TimeBlockData> hedefListe = GetChannelList(channelIndex);
+
+        GameObject block = Instantiate(prefab, hedefParent.transform);
+        TimeBlockData tmData = new TimeBlockData
+        {
+            channelIndex = channelIndex,
+            baslangicSaniyesi = startingMinutes,
+            saniye = duration,
+            bitisSaniyesi = startingMinutes + duration,
+            eylem = eylem
+        };
+
+        block.GetComponent<TimeBlock>().myData = tmData;
+        hedefListe.Add(tmData);
     }
+
     public float SonrakiBlokBaslangiciniBul(TimeBlockData mevcutBlok)
     {
         float enYakinSinir = maxCount;
+        List<TimeBlockData> hedefListe = GetChannelList(mevcutBlok.channelIndex);
 
-        foreach (TimeBlockData digerBlok in blocks)
+        foreach (TimeBlockData digerBlok in hedefListe)
         {
-            // Kendisini kontrol etmeyi atla
             if (digerBlok == mevcutBlok) continue;
 
-            // Diğer blok bizim bloğumuzdan sonra (veya tam bittiği yerde) başlıyorsa
             if (digerBlok.baslangicSaniyesi >= mevcutBlok.baslangicSaniyesi)
             {
-                // Şimdiye kadar bulduğumuz en yakın sınırdan daha soldaysa güncelle
                 if (digerBlok.baslangicSaniyesi < enYakinSinir)
                 {
                     enYakinSinir = digerBlok.baslangicSaniyesi;
                 }
             }
         }
-
         return enYakinSinir;
     }
+
     public float OncekiBlokBitisiniBul(TimeBlockData mevcutBlok)
     {
         float enYakinSinir = 0f;
+        List<TimeBlockData> hedefListe = GetChannelList(mevcutBlok.channelIndex);
 
-        foreach (TimeBlockData digerBlok in blocks)
+        foreach (TimeBlockData digerBlok in hedefListe)
         {
-            // Kendisini kontrol etmeyi atla
             if (digerBlok == mevcutBlok) continue;
 
-            // Diğer blok bizim bloğumuzdan önce (veya tam başladığı yerde) bitiyorsa
             if (digerBlok.bitisSaniyesi <= mevcutBlok.baslangicSaniyesi)
             {
-                // Şimdiye kadar bulduğumuz en yakın sınırdan daha sağdaysa güncelle
                 if (digerBlok.bitisSaniyesi > enYakinSinir)
                 {
                     enYakinSinir = digerBlok.bitisSaniyesi;
                 }
             }
         }
-
         return enYakinSinir;
     }
-    public bool AralikUygunMu(float baslangic, float bitis)
+
+    public bool AralikUygunMu(float baslangic, float bitis, int channelIndex)
     {
-        // Timeline sınırlarının dışına taşıyorsa uygun değildir
         if (baslangic < -0.001f || bitis > maxCount + 0.001f)
             return false;
 
-        foreach (TimeBlockData blok in blocks)
+        List<TimeBlockData> hedefListe = GetChannelList(channelIndex);
+
+        foreach (TimeBlockData blok in hedefListe)
         {
-            // İki aralığın çakışma kontrolü (Sıfır boşlukla yan yana gelmeye izin verir)
             if (baslangic < blok.bitisSaniyesi - 0.001f && bitis > blok.baslangicSaniyesi + 0.001f)
             {
-                return false; // Çakışma var!
+                return false;
             }
         }
-
-        return true; // Tamamen boş ve uygun
+        return true;
     }
-    public bool TimelineTamamenDoluMu(float izinVerilenMaksimumBosluk = 0.05f)
+
+    public bool TimelineTamamenDoluMu(int channelIndex, float izinVerilenMaksimumBosluk = 0.05f)
     {
-        // 1. Hiç blok yoksa kesinlikle boştur
-        if (blocks == null || blocks.Count == 0)
+        List<TimeBlockData> hedefListe = GetChannelList(channelIndex);
+
+        if (hedefListe == null || hedefListe.Count == 0)
             return false;
 
-        // 2. Blokları başlangıç saniyesine göre soldan sağa sırala
-        var siraliBloklar = blocks.OrderBy(b => b.baslangicSaniyesi).ToList();
-
+        var siraliBloklar = hedefListe.OrderBy(b => b.baslangicSaniyesi).ToList();
         float kontrolEdilenZaman = 0f;
 
         foreach (TimeBlockData blok in siraliBloklar)
         {
-            // Kontrol ettiğimiz nokta ile sıradaki bloğun başlangıcı arasında boşluk var mı?
             if (blok.baslangicSaniyesi - kontrolEdilenZaman > izinVerilenMaksimumBosluk)
-            {
-                return false; // Arada boşluk bulundu!
-            }
+                return false;
 
-            // Kontrol noktasını bu bloğun bitişine ilerlet
             if (blok.bitisSaniyesi > kontrolEdilenZaman)
-            {
                 kontrolEdilenZaman = blok.bitisSaniyesi;
-            }
         }
 
-        // 3. Son bloktan sonra timeline sonuna (maxCount) kadar boşluk kalmış mı?
         if (maxCount - kontrolEdilenZaman > izinVerilenMaksimumBosluk)
-        {
-            return false; // Sonda boşluk kaldı!
-        }
+            return false;
 
-        // Hiçbir yerde boşluk yok, timeline tamamen dolu!
         return true;
     }
-    public EylemKomutu[] EylemDizisiOlustur()
+
+    public EylemKomutu[] EylemDizisiOlustur(int channelIndex)
     {
-        // 1. Blokları başlangıç saniyesine göre küçükten büyüğe (soldan sağa) sırala
-        var siraliBloklar = blocks.OrderBy(b => b.baslangicSaniyesi).ToList();
+        List<TimeBlockData> hedefListe = GetChannelList(channelIndex);
+        var siraliBloklar = hedefListe.OrderBy(b => b.baslangicSaniyesi).ToList();
 
-        // 2. Blok sayısı kadar elemanlı dizi oluştur
-        EylemKomutu[] dizi = new EylemKomutu[siraliBloklar.Count];
+        List<EylemKomutu> komutListesi = new List<EylemKomutu>();
+        float mevcutZaman = 0f;
 
-        // 3. Her bloğun eylem tipini ve net süresini diziye aktar
-        for (int i = 0; i < siraliBloklar.Count; i++)
+        foreach (var blok in siraliBloklar)
         {
-            dizi[i] = new EylemKomutu
+            // 2. ve 3. kanallarda blokların arasındaki boş süreleri Bekle olarak ekle ki zamanlama kaymasın
+            float boslukSuresi = blok.baslangicSaniyesi - mevcutZaman;
+            if (boslukSuresi > 0.01f)
             {
-                eylem = siraliBloklar[i].eylem,
-                // Uzatma/taşıma sonrası en güncel süreyi garantilemek için farkı alıyoruz
-                sure = siraliBloklar[i].bitisSaniyesi - siraliBloklar[i].baslangicSaniyesi
-            };
+                komutListesi.Add(new EylemKomutu
+                {
+                    eylem = EylemTipi.Bekle,
+                    sure = boslukSuresi
+                });
+            }
+
+            komutListesi.Add(new EylemKomutu
+            {
+                eylem = blok.eylem,
+                sure = blok.bitisSaniyesi - blok.baslangicSaniyesi
+            });
+
+            mevcutZaman = blok.bitisSaniyesi;
         }
 
-        calistirilacakDizi = dizi;
+        EylemKomutu[] dizi = komutListesi.ToArray();
+
+        if (channelIndex == 0) calistirilacakDiziKanal1 = dizi;
+        else if (channelIndex == 1) calistirilacakDiziKanal2 = dizi;
+        else calistirilacakDiziKanal3 = dizi;
+
         return dizi;
     }
-
-
 }
